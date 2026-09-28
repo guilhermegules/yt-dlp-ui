@@ -36,13 +36,26 @@ function probe(cmd: string, args: string[]): { ok: boolean; output: string } {
   }
 }
 
+function versionFlags(name: string): string[] {
+  return name === 'yt-dlp' ? ['--version'] : ['-version', '--version']
+}
+
+function probeVersion(cmd: string, name: string): { ok: boolean; output: string } {
+  let result = { ok: false, output: '' }
+  for (const flag of versionFlags(name)) {
+    result = probe(cmd, [flag])
+    if (result.ok) return result
+  }
+  return result
+}
+
 function findExecutable(name: string, extra: string[] = []): string | null {
   for (const candidate of candidatesFor(name, extra)) {
     if (candidate.includes('/') || candidate.includes('\\')) {
       if (existsSync(candidate)) return candidate
       continue
     }
-    const { ok } = probe(candidate, ['--version'])
+    const { ok } = probeVersion(candidate, name)
     if (ok) return candidate
   }
   return null
@@ -72,7 +85,7 @@ export function getYtDlpInfo(
       error: 'yt-dlp was not found. Install it or set the binary path in Settings.'
     }
   }
-  const versionRes = probe(ytdlpPath, ['--version'])
+  const versionRes = probeVersion(ytdlpPath, 'yt-dlp')
   const ffmpegPath = resolveFfmpeg(ffmpegOverride)
   return {
     path: ytdlpPath,

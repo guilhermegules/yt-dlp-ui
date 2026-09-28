@@ -37,6 +37,25 @@ Paste a link, inspect the available formats, subtitles and playlist entries, the
 
 `ffprobe` is looked up next to `ffmpeg` and used for probing when available.
 
+### Installing the dependencies
+
+```bash
+npm run setup
+```
+
+`setup.js` identifies the OS (and the distribution, on Linux), installs `yt-dlp` and `ffmpeg` with the native package manager — `winget`/`choco` on Windows, `brew` on macOS, `apt`/`dnf`/`pacman`/`zypper`/`apk` on Linux — then verifies all three binaries and persists the resolved paths in `YTDLP_PATH` and `FFMPEG_PATH`.
+
+| Flag                            | Effect                                            |
+| ------------------------------- | ------------------------------------------------- |
+| `node setup.js --check`         | detect and report only, change nothing            |
+| `node setup.js --force-install` | reinstall even when the tool is already present   |
+| `node setup.js --no-configure`  | install but leave the environment variables alone |
+| `node setup.js --help`          | usage                                             |
+
+A tool that already resolves is left alone. On Windows the WinGet `Packages` directory is scanned as well, so binaries installed by an earlier run are still found before the PATH is refreshed. `yt-dlp` is probed with `--version`, `ffmpeg` and `ffprobe` with `-version`, matching what each binary actually accepts.
+
+Environment variables only reach processes started afterwards: reopen the terminal before `npm run dev`, and sign out and back in once if you launch the packaged app from the Start Menu.
+
 ### Locating the binaries
 
 `src/main/binaries.ts` resolves them in this order:
@@ -47,6 +66,8 @@ Paste a link, inspect the available formats, subtitles and playlist entries, the
 4. the bare executable name, resolved through `PATH` (validated with `--version`)
 
 Resolution is cached; it is invalidated whenever settings change or the info is re-requested.
+
+For a packaged build, `resources/bin` is also searched. Nothing is copied there today: `electron-builder.yml` declares `asarUnpack: resources/**` but has no `extraResources` entry, so shipping the binaries needs both the mapping and the files.
 
 ## Getting started
 
@@ -62,6 +83,7 @@ npm run dev
 | Script | Description |
 | ------ | ----------- |
 | `npm run dev` | Start the app with hot reload (electron-vite dev server + Electron) |
+| `npm run setup` | Install and configure the `yt-dlp` and `ffmpeg` binaries |
 | `npm run build` | Typecheck and build `main`, `preload` and `renderer` into `out/` |
 | `npm run start` | Preview a production build (`electron-vite preview`) |
 | `npm run typecheck` | Run both TypeScript projects (`tsconfig.node.json`, `tsconfig.web.json`) |
