@@ -1,5 +1,5 @@
-appId: com.electron.app
-productName: app
+﻿appId: com.guilherme.yt-dlp-ui
+productName: yt-dlp-ui
 directories:
   buildResources: build
 files:
@@ -12,33 +12,42 @@ files:
   - '!setup.js'
 asarUnpack:
   - 'resources/**'
+extraResources:
+  - from: resources/bin
+    to: bin
+    filter:
+      - '**/*'
 win:
-  executableName: app
+  executableName: yt-dlp-ui
 nsis:
   artifactName: ${name}-${version}-setup.${ext}
   shortcutName: ${productName}
   uninstallDisplayName: ${productName}
   createDesktopShortcut: always
-mac:
-  entitlementsInherit: build/entitlements.mac.plist
-  extendInfo:
-    - NSCameraUsageDescription: Application requests access to the device's camera.
-    - NSMicrophoneUsageDescription: Application requests access to the device's microphone.
-    - NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
-    - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
-  notarize: false
-dmg:
-  artifactName: ${name}-${version}.${ext}
 linux:
   target:
     - AppImage
-    - snap
     - deb
-  maintainer: electronjs.org
+    - snap
+    - flatpak
+  maintainer: Guilherme
   category: Utility
+flatpak:
+  artifactName: ${name}-${version}.${ext}
+  description: A desktop UI for yt-dlp
+  runtime: org.freedesktop.Platform
+  runtimeVersion: '23.08'
+  base: org.electronjs.Electron2.BaseApp
+  baseVersion: '23.08'
+  finishArgs:
+    - --share=ipc
+    - --socket=x11
+    - --socket=wayland
+    - --share=network
+    - --filesystem=home
 appImage:
   artifactName: ${name}-${version}.${ext}
 npmRebuild: false
 publish:
-  provider: generic
-  url: https://example.com/auto-updates
+  - provider: generic
+    url: https://gitlab.com/g.g.m/yt-dlp-ui/-/releases/v${version}

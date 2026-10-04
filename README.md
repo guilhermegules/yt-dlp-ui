@@ -92,12 +92,6 @@ npm run dev
 | `npm run build:unpack` | Build without packaging into `dist/` |
 | `npm run build:win` / `build:mac` / `build:linux` | Package installers with electron-builder |
 
-### Packaging
-
-`electron-builder.yml` drives the installers: NSIS on Windows, DMG on macOS, AppImage/snap/deb on Linux. Icons live in `build/`.
-
-> **Before shipping a release**, update the scaffold defaults in `electron-builder.yml`: `appId` is still `com.electron.app`, `productName` is `app`, and `publish.url` points at `https://example.com/auto-updates`. Code signing and macOS notarization are not configured (`notarize: false`).
-
 ## Architecture
 
 Three processes, wired together by a typed IPC surface.

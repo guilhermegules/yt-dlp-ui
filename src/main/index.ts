@@ -5,6 +5,11 @@ import icon from '../../resources/icon.png?asset'
 import { registerIpc } from './ipc'
 import { stopAll } from './queue'
 import { loadStore } from './store'
+import { autoUpdater } from 'electron-updater'
+import log from 'electron-log'
+
+log.transports.file.level = 'info'
+autoUpdater.logger = log
 
 function createWindow(): void {
   const mainWindow = new BrowserWindow({
@@ -57,6 +62,10 @@ app.whenReady().then(() => {
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
   })
+
+  if (!is.dev) {
+    autoUpdater.checkForUpdatesAndNotify()
+  }
 })
 
 app.on('before-quit', () => {
