@@ -1,15 +1,23 @@
 import { app, shell, BrowserWindow } from 'electron'
+import { existsSync } from 'node:fs'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { registerIpc } from './ipc'
 import { stopAll } from './queue'
 import { loadStore } from './store'
-import { autoUpdater } from 'electron-updater'
+import pkg from 'electron-updater'
+const { autoUpdater } = pkg
 import log from 'electron-log'
 
 log.transports.file.level = 'info'
 autoUpdater.logger = log
+
+function getPreloadPath(): string {
+  const mjs = join(__dirname, '../preload/index.mjs')
+  if (existsSync(mjs)) return mjs
+  return join(__dirname, '../preload/index.js')
+}
 
 function createWindow(): void {
   const mainWindow = new BrowserWindow({
@@ -27,9 +35,13 @@ function createWindow(): void {
         : { color: '#0a0a0a', symbolColor: '#a1a1a1', height: 40 },
     ...(process.platform === 'linux' ? { icon } : {}),
     webPreferences: {
-      preload: join(__dirname, '../preload/index.js'),
+      preload: getPreloadPath(),
       sandbox: false
     }
+  })
+
+  mainWindow.webContents.on('preload-error', (_event, preloadPath, error) => {
+    log.error('Preload script error in', preloadPath, error)
   })
 
   mainWindow.on('ready-to-show', () => {
