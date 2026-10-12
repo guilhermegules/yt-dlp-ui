@@ -6,6 +6,7 @@ release-linux:
   image: node:20
   rules:
     - if: $CI_COMMIT_TAG
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"
   variables:
     GITLAB_TOKEN: $GITLAB_TOKEN
   cache:
@@ -21,7 +22,7 @@ release-linux:
   script:
     - npm ci
     - npm run prebuild
-    - npx electron-builder --linux --publish always
+    - npx electron-builder --linux --publish never
   artifacts:
     when: always
     expire_in: 1 week
