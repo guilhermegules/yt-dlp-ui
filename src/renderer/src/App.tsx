@@ -51,7 +51,7 @@ function App(): React.ReactElement {
         </div>
 
         <div className="grid min-h-0 flex-1 grid-cols-[1fr_26rem] gap-0 px-4 pb-4">
-          <ScrollArea className="min-h-0 pr-4">
+          <ScrollArea className="h-full min-h-0 pr-4">
             <DownloadPanel />
           </ScrollArea>
 

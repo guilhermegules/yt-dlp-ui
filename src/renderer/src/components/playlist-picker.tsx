@@ -39,7 +39,7 @@ export function PlaylistPicker({
   const allSelected = selectedCount === entries.length
 
   return (
-    <div className="bg-card flex min-h-0 flex-col rounded-lg border">
+    <div className="bg-card flex min-h-0 flex-col rounded-lg border overflow-hidden">
       <div className="flex flex-wrap items-center gap-2 border-b p-2">
         <ListVideo className="text-muted-foreground size-4" />
         <span className="text-sm font-medium">
