@@ -1,7 +1,7 @@
-const { spawnSync } = require('node:child_process')
-const fs = require('node:fs')
-const os = require('node:os')
-const path = require('node:path')
+import { spawnSync } from 'node:child_process'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
 
 const EXE = process.platform === 'win32' ? '.exe' : ''
 const YTDLP = { label: 'yt-dlp', env: 'YTDLP_PATH', file: `yt-dlp${EXE}` }
@@ -150,7 +150,11 @@ function knownSearchDirs() {
   const home = os.homedir()
   if (process.platform === 'win32') {
     const winget = path.join(home, 'AppData', 'Local', 'Microsoft', 'WinGet')
-    return [path.join(winget, 'Links'), path.join(winget, 'Packages')]
+    return [
+      path.join(process.cwd(), 'resources', 'bin'),
+      path.join(winget, 'Links'),
+      path.join(winget, 'Packages')
+    ]
   }
   return [
     '/opt/homebrew/bin',
@@ -241,8 +245,8 @@ function installPlan(platform) {
         { label: 'choco install yt-dlp', manager: 'choco', pkg: 'yt-dlp' }
       ],
       [FFMPEG.label]: [
-        { label: 'winget install yt-dlp.FFmpeg', manager: 'winget', pkg: 'yt-dlp.FFmpeg' },
         { label: 'winget install Gyan.FFmpeg', manager: 'winget', pkg: 'Gyan.FFmpeg' },
+        { label: 'winget install yt-dlp.FFmpeg', manager: 'winget', pkg: 'yt-dlp.FFmpeg' },
         { label: 'choco install ffmpeg', manager: 'choco', pkg: 'ffmpeg' }
       ]
     }

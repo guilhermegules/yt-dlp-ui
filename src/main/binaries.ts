@@ -7,8 +7,14 @@ import type { YtDlpInfo } from '@shared/types'
 let cached: { key: string; info: YtDlpInfo } | null = null
 
 function bundledBinDir(): string | null {
-  if (!app.isPackaged) return null
-  return join(process.resourcesPath, 'bin')
+  if (app.isPackaged) {
+    return join(process.resourcesPath, 'bin')
+  }
+  const devBin = join(app.getAppPath(), 'resources', 'bin')
+  if (existsSync(devBin)) return devBin
+  const cwdBin = join(process.cwd(), 'resources', 'bin')
+  if (existsSync(cwdBin)) return cwdBin
+  return null
 }
 
 function candidatesFor(name: string, extra: string[] = []): string[] {

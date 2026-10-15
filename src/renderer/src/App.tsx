@@ -19,11 +19,13 @@ function App(): React.ReactElement {
   const appendLog = useQueue((state) => state.appendLog)
 
   useEffect(() => {
+    if (!window.ytdlp) return
     void initSettings()
     void initQueue()
   }, [initSettings, initQueue])
 
   useEffect(() => {
+    if (!window.ytdlp) return
     const offProgress = window.ytdlp.onProgress(applyProgress)
     const offStatus = window.ytdlp.onStatus(applyStatus)
     const offDone = window.ytdlp.onDone((job) => {
@@ -32,10 +34,10 @@ function App(): React.ReactElement {
     })
     const offLog = window.ytdlp.onLog(appendLog)
     return () => {
-      offProgress()
-      offStatus()
-      offDone()
-      offLog()
+      offProgress?.()
+      offStatus?.()
+      offDone?.()
+      offLog?.()
     }
   }, [applyProgress, applyStatus, applyDone, appendLog, refreshHistory])
 
