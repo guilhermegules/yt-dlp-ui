@@ -135,12 +135,26 @@ export async function probeUrl(url: string): Promise<VideoInfo> {
   const args = buildProbeArgs(url, cookies)
   const { stdout, stderr } = await runYtDlp(args)
 
-  let data: RawInfo
+  let data: RawInfo | null = null
   try {
-    data = JSON.parse(stdout) as RawInfo
+    data = JSON.parse(stdout) as RawInfo | null
   } catch {
-    const firstLine = stderr.split(/\r?\n/).find((l) => l.trim().length > 0)
-    throw new Error(firstLine?.trim() || 'Could not read metadata from yt-dlp')
+    data = null
+  }
+
+  if (!data || typeof data !== 'object') {
+    const errorLine =
+      stderr
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .find((l) => l.startsWith('ERROR:')) ??
+      stderr
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .find((l) => l.length > 0)
+    throw new Error(
+      errorLine ? errorLine.replace(/^ERROR:\s*/, '') : 'Could not read metadata from yt-dlp'
+    )
   }
 
   if (data._type === 'playlist' || data._type === 'multi_video') {
@@ -177,7 +191,7 @@ export async function probeUrl(url: string): Promise<VideoInfo> {
     }
   }
 
-  const formats = (data.formats ?? []).map(toFormat)
+  const formats = (data.formats ?? []).filter((f): f is RawFormat => Boolean(f)).map(toFormat)
 
   return {
     id: data.id ?? url,
