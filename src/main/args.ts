@@ -146,16 +146,29 @@ export function buildDownloadArgs(options: DownloadOptions, printFile: string): 
   }
 
   args.push('--no-mtime')
-  args.push(...parseExtraArgs(options.extraArgs))
+  const extra = parseExtraArgs(options.extraArgs)
+  if (!extra.some((arg) => arg === '--extractor-args' || arg.startsWith('--extractor-args='))) {
+    args.push('--extractor-args', 'youtube:player_client=web_safari,default')
+  }
+  args.push(...extra)
 
   return args
 }
 
-export function buildProbeArgs(url: string, cookiesFromBrowser: string | null): string[] {
+export function buildProbeArgs(
+  url: string,
+  cookiesFromBrowser: string | null,
+  extraArgs = ''
+): string[] {
   const args = ['-J', '--flat-playlist', '--no-warnings', '--no-playlist-reverse']
   if (cookiesFromBrowser) {
     args.push('--cookies-from-browser', cookiesFromBrowser)
   }
+  const extra = parseExtraArgs(extraArgs)
+  if (!extra.some((arg) => arg === '--extractor-args' || arg.startsWith('--extractor-args='))) {
+    args.push('--extractor-args', 'youtube:player_client=web_safari,default')
+  }
+  args.push(...extra)
   args.push('--', url)
   return args
 }

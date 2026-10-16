@@ -131,8 +131,8 @@ function runYtDlp(args: string[]): Promise<{ stdout: string; stderr: string; cod
 
 export async function probeUrl(url: string): Promise<VideoInfo> {
   const settings = getSettings()
-  const cookies = settings.options.cookiesFromBrowser
-  const args = buildProbeArgs(url, cookies)
+  const { cookiesFromBrowser, extraArgs } = settings.options
+  const args = buildProbeArgs(url, cookiesFromBrowser, extraArgs)
   const { stdout, stderr } = await runYtDlp(args)
 
   let data: RawInfo | null = null
