@@ -29,8 +29,9 @@ export default defineConfig(
     }
   },
   {
-    files: ['setup.js'],
+    files: ['setup.js', 'scripts/**/*.js'],
     rules: {
+      '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/no-require-imports': 'off'
     }
   },

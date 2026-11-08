@@ -387,7 +387,7 @@ function setEnvVar(name, value, platform) {
   }
   const file = shellProfile()
   const line = `export ${name}="${value}"`
-  let content = ''
+  let content
   try {
     content = fs.readFileSync(file, 'utf8')
   } catch {

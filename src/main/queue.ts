@@ -181,7 +181,12 @@ function start(entry: Entry): void {
   entry.stopReason = null
 
   const args = [...buildDownloadArgs(job.options, printFile), '--', job.url]
-  if (info.ffmpegPath) args.unshift('--ffmpeg-location', info.ffmpegPath)
+  const hasFfmpegLocation = args.some(
+    (arg) => arg === '--ffmpeg-location' || arg.startsWith('--ffmpeg-location=')
+  )
+  if (!hasFfmpegLocation && info.ffmpegPath && existsSync(info.ffmpegPath)) {
+    args.unshift('--ffmpeg-location', info.ffmpegPath)
+  }
 
   const child = spawn(info.path, args, { windowsHide: true, stdio: 'pipe' })
   entry.child = child

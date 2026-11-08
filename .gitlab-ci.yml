@@ -10,7 +10,7 @@ release-linux:
   variables:
     GITLAB_TOKEN: $GITLAB_TOKEN
   cache:
-    key: "${CI_COMMIT_REF_SLUG}"
+    key: '${CI_COMMIT_REF_SLUG}'
     paths:
       - node_modules/
       - resources/bin/

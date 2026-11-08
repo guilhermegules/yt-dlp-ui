@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, Moon, RefreshCw, Sun, Terminal, Youtube } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, Moon, RefreshCw, Sun, Terminal } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -12,6 +12,24 @@ import {
 } from '@/components/ui/dialog'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useSettings } from '@/store/settings-store'
+
+function YoutubeIcon({ className }: { className?: string }): React.ReactElement {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+      <polygon points="10 15 15 12 10 9 10 15" fill="currentColor" />
+    </svg>
+  )
+}
 
 function useTheme(): { dark: boolean; toggle: () => void } {
   const [dark, setDark] = useState(() => {
@@ -36,7 +54,7 @@ export function TitleBar(): React.ReactElement {
   return (
     <header className="titlebar flex h-10 shrink-0 items-center gap-2 border-b px-3 select-none">
       <div className="flex items-center gap-2">
-        <Youtube className="size-4 text-red-500" />
+        <YoutubeIcon className="size-4 text-red-500" />
         <span className="text-xs font-semibold tracking-tight">yt-dlp UI</span>
       </div>
 

@@ -29,11 +29,11 @@ Paste a link, inspect the available formats, subtitles and playlist entries, the
 
 ## Requirements
 
-| Dependency | Required | Notes |
-| ---------- | -------- | ----- |
-| Node.js 20+ | yes | for development |
-| `yt-dlp` | yes | must be on `PATH`, see below |
-| `ffmpeg` | recommended | required for merging, audio extraction, embedding |
+| Dependency  | Required    | Notes                                             |
+| ----------- | ----------- | ------------------------------------------------- |
+| Node.js 20+ | yes         | for development                                   |
+| `yt-dlp`    | yes         | must be on `PATH`, see below                      |
+| `ffmpeg`    | recommended | required for merging, audio extraction, embedding |
 
 `ffprobe` is looked up next to `ffmpeg` and used for probing when available.
 
@@ -80,17 +80,17 @@ npm run dev
 
 ## Scripts
 
-| Script | Description |
-| ------ | ----------- |
-| `npm run dev` | Start the app with hot reload (electron-vite dev server + Electron) |
-| `npm run setup` | Install and configure the `yt-dlp` and `ffmpeg` binaries |
-| `npm run build` | Typecheck and build `main`, `preload` and `renderer` into `out/` |
-| `npm run start` | Preview a production build (`electron-vite preview`) |
-| `npm run typecheck` | Run both TypeScript projects (`tsconfig.node.json`, `tsconfig.web.json`) |
-| `npm run lint` | ESLint with cache |
-| `npm run format` | Prettier write |
-| `npm run build:unpack` | Build without packaging into `dist/` |
-| `npm run build:win` / `build:mac` / `build:linux` | Package installers with electron-builder |
+| Script                                            | Description                                                              |
+| ------------------------------------------------- | ------------------------------------------------------------------------ |
+| `npm run dev`                                     | Start the app with hot reload (electron-vite dev server + Electron)      |
+| `npm run setup`                                   | Install and configure the `yt-dlp` and `ffmpeg` binaries                 |
+| `npm run build`                                   | Typecheck and build `main`, `preload` and `renderer` into `out/`         |
+| `npm run start`                                   | Preview a production build (`electron-vite preview`)                     |
+| `npm run typecheck`                               | Run both TypeScript projects (`tsconfig.node.json`, `tsconfig.web.json`) |
+| `npm run lint`                                    | ESLint with cache                                                        |
+| `npm run format`                                  | Prettier write                                                           |
+| `npm run build:unpack`                            | Build without packaging into `dist/`                                     |
+| `npm run build:win` / `build:mac` / `build:linux` | Package installers with electron-builder                                 |
 
 ## Architecture
 
@@ -144,22 +144,22 @@ Defaults: output goes to `~/Downloads/yt-dlp`, format `bv*+ba/b`, 3 parallel dow
 
 ## Options reference
 
-| Option | CLI equivalent |
-| ------ | -------------- |
-| Audio only | `-x --audio-format <fmt> --audio-quality <q>` |
-| Format | `-f <selector>` |
-| Output template | `-o <dir>/<template>` |
-| Time range | `--download-sections <*start-end> --force-keyframes-at-cuts` |
-| Subtitles | `--sub-langs`, `--write-subs`, `--embed-subs`, `--sub-format srt/best` |
-| Automatic subtitles | `--write-auto-subs --sub-langs *` |
-| Thumbnails | `--write-thumbnail --convert-thumbnails jpg`, `--embed-thumbnail` |
-| Metadata / chapters | `--embed-metadata`, `--embed-chapters` |
-| Info JSON | `--write-info-json` |
-| Download archive | `--download-archive <dir>/archive.txt` |
-| SponsorBlock | `--sponsorblock-remove <categories>` |
-| Cookies | `--cookies-from-browser <browser>` |
-| Rate limit | `-r <rate>` |
-| Fragments | `--concurrent-fragments <n>` |
+| Option              | CLI equivalent                                                         |
+| ------------------- | ---------------------------------------------------------------------- |
+| Audio only          | `-x --audio-format <fmt> --audio-quality <q>`                          |
+| Format              | `-f <selector>`                                                        |
+| Output template     | `-o <dir>/<template>`                                                  |
+| Time range          | `--download-sections <*start-end> --force-keyframes-at-cuts`           |
+| Subtitles           | `--sub-langs`, `--write-subs`, `--embed-subs`, `--sub-format srt/best` |
+| Automatic subtitles | `--write-auto-subs --sub-langs *`                                      |
+| Thumbnails          | `--write-thumbnail --convert-thumbnails jpg`, `--embed-thumbnail`      |
+| Metadata / chapters | `--embed-metadata`, `--embed-chapters`                                 |
+| Info JSON           | `--write-info-json`                                                    |
+| Download archive    | `--download-archive <dir>/archive.txt`                                 |
+| SponsorBlock        | `--sponsorblock-remove <categories>`                                   |
+| Cookies             | `--cookies-from-browser <browser>`                                     |
+| Rate limit          | `-r <rate>`                                                            |
+| Fragments           | `--concurrent-fragments <n>`                                           |
 
 `extraArgs` is split with a small quote-aware tokenizer and appended last, so anything not covered by the UI is still reachable.
 

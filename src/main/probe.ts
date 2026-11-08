@@ -135,7 +135,7 @@ export async function probeUrl(url: string): Promise<VideoInfo> {
   const args = buildProbeArgs(url, cookiesFromBrowser, extraArgs)
   const { stdout, stderr } = await runYtDlp(args)
 
-  let data: RawInfo | null = null
+  let data: RawInfo | null
   try {
     data = JSON.parse(stdout) as RawInfo | null
   } catch {
